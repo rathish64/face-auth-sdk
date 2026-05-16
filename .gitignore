@@ -1,0 +1,91 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build output
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# npm pack tarballs
+*.tgz
+face-verification-iyx-*.tgz
+
+# Secrets / credentials
+.env
+.env.local
+.env.*.local
+.npmrc
+*.pem
+*.key
+*.cert
+
+# IDE / editors
+.vscode/
+.idea/
+.vs/
+.history/
+*.swp
+*.swo
+*.swn
+*~
+.project
+.classpath
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Testing / coverage
+coverage/
+.nyc_output/
+*.lcov
+.jest-cache/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Caches
+.cache/
+.parcel-cache/
+.turbo/
+.next/
+.nuxt/
+.eslintcache
+.stylelintcache
+
+# Temporary
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+
+# Internal dev docs (phase trackers, progress notes — not for public repo)
+PHASE_*.md
+PHASES_*.md
+OVERALL_PROGRESS.md
+PERFORMANCE_BENCHMARKS.md
+CODE_OPTIMIZATION_GUIDE.md
+NPM_PUBLISHING_GUIDE.md
+
+# Local test scratch
+test.js
+demo.html
+demo-real.html
+production-demo.html

@@ -1,0 +1,48 @@
+{
+  "name": "face-verification-iyx",
+  "version": "2.0.0",
+  "description": "Browser face liveness verification SDK — challenge-based liveness, identity check, device/network/risk metadata, signed payload.",
+  "type": "module",
+  "main": "./dist/sdk.esm.js",
+  "module": "./dist/sdk.esm.js",
+  "types": "./dist/sdk.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/sdk.esm.js",
+      "types": "./dist/sdk.d.ts"
+    }
+  },
+  "files": [
+    "dist/sdk.esm.js",
+    "dist/sdk.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "prepublishOnly": "node -e \"require('fs').accessSync('dist/sdk.esm.js')\"",
+    "publish:public": "npm publish --access public"
+  },
+  "keywords": [
+    "face-liveness",
+    "liveness-detection",
+    "face-verification",
+    "biometric",
+    "identity-verification",
+    "anti-spoofing",
+    "browser",
+    "sdk",
+    "mediapipe",
+    "kyc"
+  ],
+  "author": "Inocyx",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/inocyx/face-verification-iyx.git"
+  },
+  "homepage": "https://github.com/inocyx/face-verification-iyx#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false
+}

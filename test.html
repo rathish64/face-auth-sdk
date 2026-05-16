@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Liveness SDK Demo</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 32px; background: #f4f5f7; color: #222; }
+    h2 { margin-bottom: 4px; }
+    .sub { color: #666; font-size: 13px; margin-bottom: 20px; }
+    .panel { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.05); max-width: 560px; margin-bottom: 20px; }
+    .panel h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: #888; margin-bottom: 14px; font-weight: 700; }
+    .form-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-row label { font-size: 13px; font-weight: 600; color: #444; }
+    .form-row input[type=text], .form-row input[type=number] { padding: 10px 12px; border: 1px solid #d6d9df; border-radius: 6px; font-size: 14px; }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+    .toggle-row:last-child { border-bottom: none; }
+    .toggle-row label { font-size: 13px; font-weight: 600; color: #444; }
+    .toggle-row .desc { font-size: 11px; color: #888; margin-top: 2px; }
+    .switch { position: relative; display: inline-block; width: 40px; height: 22px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background-color: #d1d5db; transition: .2s; border-radius: 22px; }
+    .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: white; transition: .2s; border-radius: 50%; }
+    .switch input:checked + .slider { background-color: #667eea; }
+    .switch input:checked + .slider:before { transform: translateX(18px); }
+    button { padding: 12px 24px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; border-radius: 6px; background: #667eea; color: #fff; }
+    button:hover { background: #5568d3; }
+    button:disabled { background: #aaa; cursor: not-allowed; }
+    button.secondary { background: #fff; color: #333; border: 1px solid #d6d9df; }
+    button.secondary:hover { background: #f0f0f0; }
+    #controls { display: flex; gap: 12px; margin-bottom: 20px; max-width: 560px; }
+    #logs { padding: 14px; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.05); max-height: 460px; overflow-y: auto; font-family: Menlo, Monaco, Consolas, monospace; font-size: 12px; line-height: 1.45; max-width: 560px; }
+    .log-entry { margin-bottom: 8px; padding: 8px 10px; border-radius: 6px; background: #f9f9f9; border-left: 3px solid #ddd; }
+    .log-entry pre { margin: 6px 0 0; white-space: pre-wrap; word-break: break-word; font-size: 11px; }
+    .log-success { border-left-color: #22c55e; background: #f0fdf4; }
+    .log-error { border-left-color: #ef4444; background: #fef2f2; }
+    .log-progress { border-left-color: #3b82f6; background: #eff6ff; }
+  </style>
+</head>
+<body>
+  <h2>Liveness SDK Integration</h2>
+  <p class="sub">Real SDK from <code>./dist/sdk.esm.js</code> — v2.0 with network/device/risk collectors</p>
+
+  <div class="panel">
+    <h3>Verification</h3>
+    <div class="form-row">
+      <label for="verifyingFor">Verifying for (user name)</label>
+      <input id="verifyingFor" type="text" placeholder="e.g. Rathish Kumar" />
+    </div>
+    <div class="form-row">
+      <label for="apiUrl">API Endpoint (optional)</label>
+      <input id="apiUrl" type="text" placeholder="https://api.example.com/liveness" />
+    </div>
+    <div class="form-row">
+      <label for="challengeCount">Number of challenges (1-3)</label>
+      <input id="challengeCount" type="number" min="1" max="3" value="3" />
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Upload Fields</h3>
+    <div class="form-row">
+      <label for="imageFieldName">imageFieldName (optional — enables multipart)</label>
+      <input id="imageFieldName" type="text" placeholder="e.g. face_image" />
+    </div>
+    <div class="form-row">
+      <label for="videoFieldName">videoFieldName (optional — enables multipart)</label>
+      <input id="videoFieldName" type="text" placeholder="e.g. liveness_video" />
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Network / IP</h3>
+    <div class="form-row">
+      <label for="ipResolverUrl">ipResolverUrl (optional, tried first)</label>
+      <input id="ipResolverUrl" type="text" placeholder="https://your-backend/ip" />
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Privacy / Capabilities</h3>
+    <div class="toggle-row">
+      <div>
+        <label>enableIPCollection</label>
+        <div class="desc">Public IP, timezone, language, user agent</div>
+      </div>
+      <label class="switch"><input type="checkbox" id="enableIPCollection" checked><span class="slider"></span></label>
+    </div>
+    <div class="toggle-row">
+      <div>
+        <label>enableGeolocation</label>
+        <div class="desc">GPS lat/lng/accuracy via browser API</div>
+      </div>
+      <label class="switch"><input type="checkbox" id="enableGeolocation" checked><span class="slider"></span></label>
+    </div>
+    <div class="toggle-row">
+      <div>
+        <label>enableDeviceFingerprint</label>
+        <div class="desc">Device intelligence (canvas/WebGL/screen)</div>
+      </div>
+      <label class="switch"><input type="checkbox" id="enableDeviceFingerprint" checked><span class="slider"></span></label>
+    </div>
+  </div>
+
+  <div id="controls">
+    <button id="startBtn">Start Verification</button>
+    <button id="clearBtn" type="button" class="secondary">Clear Logs</button>
+  </div>
+
+  <div id="logs"></div>
+
+  <script type="module">
+    import LivenessSDK from './dist/sdk.esm.js';
+
+    const logs = document.getElementById('logs');
+    const startBtn = document.getElementById('startBtn');
+    const clearBtn = document.getElementById('clearBtn');
+
+    function addLog(message, level = 'info') {
+      const entry = document.createElement('div');
+      entry.className = `log-entry ${level === 'success' ? 'log-success' : level === 'error' ? 'log-error' : level === 'progress' ? 'log-progress' : ''}`;
+      entry.innerHTML = message;
+      logs.appendChild(entry);
+      logs.scrollTop = logs.scrollHeight;
+    }
+
+    function formatJson(value) {
+      try {
+        const safe = JSON.parse(JSON.stringify(value, (k, v) => {
+          if (typeof v === 'string' && v.length > 240) return v.slice(0, 80) + '... [truncated, ' + v.length + ' chars]';
+          return v;
+        }));
+        return `<pre>${JSON.stringify(safe, null, 2)}</pre>`;
+      } catch {
+        return `<pre>${String(value)}</pre>`;
+      }
+    }
+
+    function formatError(error) {
+      return formatJson({ message: error?.message || String(error), code: error?.code, recoverable: error?.recoverable });
+    }
+
+    function val(id) { return document.getElementById(id).value.trim(); }
+    function checked(id) { return document.getElementById(id).checked; }
+
+    startBtn.addEventListener('click', async () => {
+      const sdk = new LivenessSDK({
+        apiUrl: val('apiUrl') || undefined,
+        verifyingFor: val('verifyingFor') || undefined,
+        challengeCount: parseInt(val('challengeCount')) || 3,
+        imageFieldName: val('imageFieldName') || undefined,
+        videoFieldName: val('videoFieldName') || undefined,
+        ipResolverUrl: val('ipResolverUrl') || undefined,
+        enableIPCollection: checked('enableIPCollection'),
+        enableGeolocation: checked('enableGeolocation'),
+        enableDeviceFingerprint: checked('enableDeviceFingerprint'),
+        debug: true,
+        onSuccess: (result) => {
+          addLog('✅ Verification Success', 'success');
+          addLog(formatJson(result), 'success');
+        },
+        onError: (error) => {
+          addLog('❌ Verification Failed', 'error');
+          addLog(formatError(error), 'error');
+        },
+        onProgress: (progress) => {
+          addLog(`📸 ${progress.stage} — ${progress.message} (${progress.progress}%)`, 'progress');
+        },
+        onChallengeStart: (challenge) => {
+          addLog(`▶ Challenge ${challenge.sequenceNumber}/${challenge.totalSequence}: ${challenge.type}`, 'progress');
+        },
+        onChallengeComplete: (challenge, passed) => {
+          addLog(`${passed ? '✓' : '✗'} Challenge ${challenge.sequenceNumber} — ${challenge.type}: ${passed ? 'completed' : 'failed'}`, passed ? 'success' : 'error');
+        },
+      });
+
+      try {
+        addLog('🚀 Starting verification...');
+        startBtn.disabled = true;
+        await sdk.start();
+      } catch (err) {
+        console.error(err);
+      } finally {
+        startBtn.disabled = false;
+      }
+    });
+
+    clearBtn.addEventListener('click', () => { logs.innerHTML = ''; });
+  </script>
+</body>
+</html>
